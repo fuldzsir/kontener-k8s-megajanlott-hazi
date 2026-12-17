@@ -1,0 +1,6 @@
+apiVersion: v2
+name: jxzdgyhw
+description: Two-tier cloud-native web application with Nginx, Python, HPA, and Load Generator (JXZDGY)
+type: application
+version: 0.1.0
+appVersion: "1.0"

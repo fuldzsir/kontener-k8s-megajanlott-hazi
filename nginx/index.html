@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kubernetes Homework - Two-Tier Web App</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; color: #1f2937; }
+    h1 { font-size: 1.6rem; }
+    button { padding: 10px 16px; margin-right: 8px; margin-bottom: 8px; cursor: pointer; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; font-weight: 500; }
+    button:hover { background: #e2e8f0; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 8px; overflow-x: auto; min-height: 80px; }
+  </style>
+</head>
+<body>
+  <h1>Kubernetes Homework – Two-Tier Web Application (JXZDGY)</h1>
+  <p>Nginx Reverse Proxy + Python Flask Backend</p>
+
+  <div>
+    <button onclick="callApi('/api/message')">Get Message (/api/message)</button>
+    <button onclick="callApi('/api/info')">Get Backend Info (/api/info)</button>
+    <button onclick="callApi('/api/compute?seconds=5')">Run Compute (/api/compute?seconds=5)</button>
+    <button onclick="callApi('/health')">Health (/health)</button>
+  </div>
+
+  <h3>Válasz:</h3>
+  <pre id="output">Kattints egy gombra a teszteléshez...</pre>
+
+  <script>
+    async function callApi(path) {
+      const out = document.getElementById('output');
+      out.textContent = 'Kérés folyamatban: ' + path + ' ...';
+      try {
+        const res = await fetch(path);
+        const text = await res.text();
+        out.textContent = `HTTP ${res.status}\n` + text;
+      } catch (err) {
+        out.textContent = 'Hiba: ' + err;
+      }
+    }
+  </script>
+</body>
+</html>

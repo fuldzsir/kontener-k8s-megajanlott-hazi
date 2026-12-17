@@ -1,0 +1,58 @@
+python:
+  image:
+    repository: gyuratzmate/python-homework
+    tag: "1.0"
+    pullPolicy: IfNotPresent
+  appVersion: "1.0"
+  replicas: 2
+  containerPort: 5000
+  service:
+    type: ClusterIP
+    port: 8000
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "500m"
+      memory: "256Mi"
+
+hpa:
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 50
+
+nginx:
+  image:
+    repository: nginx
+    tag: alpine
+    pullPolicy: IfNotPresent
+  replicas: 1
+  containerPort: 80
+  service:
+    type: NodePort
+    port: 80
+    nodePort: 32100
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "250m"
+      memory: "128Mi"
+  title: "Kubernetes Homework - Two-Tier Web App"
+  heading: "Kubernetes Homework – Two-Tier Web Application (JXZDGY)"
+
+loadGenerator:
+  replicas: 1
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "200m"
+      memory: "128Mi"
+  config:
+    requestInterval: 1
+    computeDuration: 5
+    concurrentRequests: 3
